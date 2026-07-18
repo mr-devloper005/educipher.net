@@ -26,8 +26,8 @@ body {
 
 .editable-site-root {
   /* Yelp-style clean sans, used for both display and body. */
-  --editable-font-display: 'Inter', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
-  --editable-font-body: 'Inter', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  --editable-font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --editable-font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
   /* Premium easing curve used across every hover + transition. */
   --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
   font-family: var(--editable-font-body);
@@ -97,9 +97,17 @@ body {
 }
 
 ::selection {
-  background: color-mix(in oklab, var(--slot4-accent-fill) 28%, transparent);
-  color: var(--slot4-page-text);
+  background: #ffd167;
+  color: #06284b;
 }
+
+@keyframes editable-marquee { to { transform: translateX(-50%); } }
+@keyframes editable-float { 50% { transform: translateY(-12px) rotate(1deg); } }
+@keyframes editable-pulse { 50% { transform: scale(1.08); opacity: .75; } }
+.editable-marquee { animation: editable-marquee 34s linear infinite; width: max-content; }
+.editable-float { animation: editable-float 5s ease-in-out infinite; }
+.editable-pulse { animation: editable-pulse 3s ease-in-out infinite; }
+.editable-marquee:hover { animation-play-state: paused; }
 
 ::-webkit-scrollbar-track {
   background: color-mix(in oklab, var(--slot4-page-bg) 88%, black);

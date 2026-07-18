@@ -282,7 +282,6 @@ function ClassifiedDetail({ post, related }: { post: SitePost; related: SitePost
         <article className="min-w-0">
           <ImageStrip images={images} label="Offer images" large />
           <BodyContent post={post} />
-          <ContactAction website={website} phone={phone} email={email} />
         </article>
       </section>
       <RelatedStrip task="classified" related={related} />
@@ -386,31 +385,56 @@ function PdfDetail({ post, related }: { post: SitePost; related: SitePost[] }) {
 // ----- Profile: identity-first with a sticky portrait -----
 function ProfileDetail({ post, related }: { post: SitePost; related: SitePost[] }) {
   const images = getImages(post)
-  const role = getField(post, ['role', 'designation', 'company', 'location'])
+  const role = getField(post, ['role', 'designation'])
+  const company = getField(post, ['company', 'organization', 'business'])
+  const location = getField(post, ['location', 'city', 'address'])
   const website = getField(post, ['website', 'url'])
   const email = getField(post, ['email'])
   return (
     <>
-      <section className="mx-auto max-w-[var(--editable-container)] px-6 py-14 sm:py-20 lg:px-8">
-        <BackLink task="profile" />
-        <div className="mt-8 grid gap-10 lg:grid-cols-[360px_minmax(0,1fr)]">
-          <aside className="lg:sticky lg:top-24 lg:self-start">
-            <div className="rounded-[var(--tk-radius)] border border-[var(--tk-line)] bg-[var(--tk-surface)] p-8 text-center shadow-[0_22px_60px_rgba(15,23,42,0.08)]">
-              <div className="mx-auto flex h-32 w-32 items-center justify-center overflow-hidden rounded-full border border-[var(--tk-line)] bg-[var(--tk-raised)]">
-                {images[0] ? <img src={images[0]} alt="" className="h-full w-full object-cover" /> : <UserRound className="h-14 w-14 text-[var(--tk-muted)]" />}
+      <section className="relative overflow-hidden border-b border-[#d9e2dc] bg-[#06284b] text-white">
+        <div className="absolute -right-20 -top-32 h-96 w-96 rounded-full border-[70px] border-[#008464]/25" />
+        <div className="absolute -bottom-32 left-[38%] h-72 w-72 rounded-full bg-[#e8afbd]/20 blur-2xl" />
+        <div className="relative mx-auto max-w-[var(--editable-container)] px-6 pb-20 pt-10 lg:px-8 lg:pb-24">
+          <BackLink task="profile" />
+          <div className="mt-10 grid items-end gap-9 lg:grid-cols-[300px_minmax(0,1fr)]">
+            <div className="relative mx-auto w-full max-w-[300px] lg:mx-0">
+              <div className="aspect-[4/5] overflow-hidden rounded-[2.4rem] border-[8px] border-white/10 bg-[#e8afbd] shadow-[0_30px_80px_rgba(0,0,0,.3)]">
+                {images[0] ? <img src={images[0]} alt="" className="h-full w-full object-cover" /> : <div className="flex h-full items-center justify-center"><UserRound className="h-24 w-24 text-white/65" /></div>}
               </div>
-              <h1 className="editable-display mt-6 text-2xl font-semibold tracking-[-0.02em]">{post.title}</h1>
-              {role ? <p className="mt-2 text-xs font-medium uppercase tracking-[0.16em] text-[var(--tk-accent)]">{role}</p> : null}
-              <DetailMeta post={post} center />
-              <ContactAction website={website} email={email} bare />
+              <span className="absolute -bottom-4 -right-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#008464] text-white shadow-xl"><CheckCircle2 className="h-7 w-7" /></span>
             </div>
-          </aside>
-          <article className="min-w-0">
-            <Kicker task="profile">Profile</Kicker>
+            <div className="pb-2">
+              <p className="text-xs font-extrabold uppercase tracking-[.28em] text-[#7de0c5]">EDUCIPHER profile</p>
+              <h1 className="editable-display mt-5 max-w-4xl text-5xl font-extrabold leading-[1.02] tracking-[-.055em] sm:text-6xl lg:text-7xl">{post.title}</h1>
+              {role || company ? <p className="mt-5 text-lg font-bold text-white/75">{[role, company].filter(Boolean).join(' · ')}</p> : null}
+              <div className="mt-6 flex flex-wrap gap-3">
+                {location ? <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm font-semibold"><MapPin className="h-4 w-4 text-[#7de0c5]" />{location}</span> : null}
+                {email ? <a href={`mailto:${email}`} className="inline-flex items-center gap-2 rounded-full bg-[#008464] px-5 py-2.5 text-sm font-bold text-white"><Mail className="h-4 w-4" />Contact</a> : null}
+                {website ? <Link href={website} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-bold text-[#06284b]">Website <ExternalLink className="h-4 w-4" /></Link> : null}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section className="mx-auto grid max-w-[var(--editable-container)] gap-10 px-6 py-14 sm:py-20 lg:grid-cols-[minmax(0,1fr)_320px] lg:px-8">
+          <article className="min-w-0 rounded-[2.4rem] border border-[#d9e2dc] bg-white p-7 shadow-[0_18px_55px_rgba(6,40,75,.07)] sm:p-10">
+            <p className="text-xs font-extrabold uppercase tracking-[.25em] text-[#008464]">About this profile</p>
+            <h2 className="mt-4 text-3xl font-extrabold tracking-[-.04em] text-[#06284b]">Experience, work, and background</h2>
             <BodyContent post={post} />
             <ImageStrip images={images.slice(1)} label="Gallery" />
           </article>
-        </div>
+          <aside className="space-y-5 lg:sticky lg:top-28 lg:self-start">
+            <div className="rounded-[2rem] bg-[#f8d4dc] p-7">
+              <p className="text-xs font-extrabold uppercase tracking-[.22em] text-[#008464]">At a glance</p>
+              <div className="mt-5 grid gap-4 text-sm">
+                {role ? <BadgeLine label="Role" value={role} /> : null}
+                {company ? <BadgeLine label="Organization" value={company} /> : null}
+                {location ? <BadgeLine label="Location" value={location} /> : null}
+              </div>
+            </div>
+            <div className="rounded-[2rem] border border-[#d9e2dc] bg-white p-7"><DetailMeta post={post} center /></div>
+          </aside>
       </section>
       <RelatedStrip task="profile" related={related} />
     </>
@@ -567,4 +591,3 @@ function RelatedCard({ task, post, grid = false }: { task: TaskKey; post: SitePo
     </Link>
   )
 }
-
