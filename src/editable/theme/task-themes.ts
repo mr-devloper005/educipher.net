@@ -32,21 +32,21 @@ export type TaskTheme = {
   radius: string
 }
 
-const YELP_FONT = "'Inter', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif"
+const YELP_FONT = "'Plus Jakarta Sans', system-ui, sans-serif"
 
 // Shared Yelp palette — every task inherits this; only kicker/note differ.
 const base = {
   dark: false,
   fontDisplay: YELP_FONT,
   fontBody: YELP_FONT,
-  bg: '#ffffff',
+  bg: '#fbf3e8',
   surface: '#ffffff',
   raised: '#f7f7f7',
-  text: '#1a1a1a',
+  text: '#06284b',
   muted: '#6b6b6b',
-  line: '#e6e6e6',
-  accent: '#d32323',
-  accentSoft: '#fdecec',
+  line: '#d9e2dc',
+  accent: '#008464',
+  accentSoft: '#d8f3eb',
   onAccent: '#ffffff',
   glow: 'rgba(211,35,35,0.06)',
   radius: '0.75rem',
@@ -59,7 +59,18 @@ export const taskThemes: Record<TaskKey, TaskTheme> = {
   image: { ...base, kicker: 'Photos', note: 'A visual feed of standout images and galleries.' },
   sbm: { ...base, kicker: 'Bookmarks', note: 'Curated resources and links worth saving.' },
   pdf: { ...base, kicker: 'Documents', note: 'Downloadable guides, reports and references.' },
-  profile: { ...base, kicker: 'People', note: 'Discover creators, businesses and profiles.' },
+  profile: {
+    ...base,
+    kicker: 'People & organizations',
+    note: 'Discover credible people, teams, and organizations through identity-first profiles.',
+    bg: '#fbf3e8',
+    raised: '#fffaf4',
+    line: '#d9e2dc',
+    accent: '#008464',
+    accentSoft: '#d8f3eb',
+    glow: 'rgba(232,175,189,0.42)',
+    radius: '2rem',
+  },
 }
 
 export function getTaskTheme(task: TaskKey): TaskTheme {
