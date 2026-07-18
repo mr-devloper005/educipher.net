@@ -76,7 +76,7 @@ const taskGrid: Record<TaskKey, string> = {
   image: 'columns-1 gap-5 [column-fill:_balance] sm:columns-2 xl:columns-3',
   sbm: 'grid gap-5 md:grid-cols-2 xl:grid-cols-3',
   pdf: 'grid gap-5 md:grid-cols-2 xl:grid-cols-3',
-  profile: 'grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4',
+  profile: 'grid gap-7 sm:grid-cols-2 xl:grid-cols-3',
 }
 
 // Shared premium surface: hairline border, soft radius, smooth lift on hover.
@@ -352,16 +352,26 @@ function PdfArchiveCard({ post, href }: { post: SitePost; href: string }) {
 
 function ProfileArchiveCard({ post, href }: { post: SitePost; href: string }) {
   const avatar = getImages(post)[0]
-  const role = getField(post, ['role', 'designation', 'company', 'location'])
+  const role = getField(post, ['role', 'designation', 'company'])
+  const location = getField(post, ['location', 'city', 'address'])
+  const category = getCategory(post, 'Profile')
   return (
-    <Link href={href} className={`${cardBase} flex flex-col items-center p-7 text-center`}>
-      <div className="flex h-24 w-24 items-center justify-center overflow-hidden rounded-full border border-[var(--tk-line)] bg-[var(--tk-raised)]">
-        {avatar ? <img src={avatar} alt="" className="h-full w-full object-cover" /> : <UserRound className="h-10 w-10 text-[var(--tk-muted)]" />}
+    <Link href={href} className="group relative block overflow-hidden rounded-[2rem] border border-[var(--tk-line)] bg-white shadow-[0_16px_45px_rgba(6,40,75,.07)] transition duration-500 hover:-translate-y-2 hover:shadow-[0_28px_70px_rgba(6,40,75,.14)]">
+      <div className="relative h-32 overflow-hidden bg-[#e8afbd]">
+        <div className="absolute -right-9 -top-12 h-40 w-40 rounded-full border-[28px] border-white/30 transition duration-700 group-hover:scale-110" />
+        <div className="absolute bottom-4 right-5 rounded-full bg-white/85 px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-[.18em] text-[#008464] backdrop-blur">{category}</div>
       </div>
-      <h2 className="editable-display mt-5 text-lg font-semibold tracking-[-0.02em]">{post.title}</h2>
-      {role ? <p className="mt-1.5 text-xs font-medium uppercase tracking-[0.16em] text-[var(--tk-accent)]">{role}</p> : null}
-      <RatingLine post={post} center />
-      <p className="mt-3 line-clamp-2 text-sm leading-6 text-[var(--tk-muted)]">{getSummary(post)}</p>
+      <div className="relative px-6 pb-7 pt-16">
+        <div className="absolute -top-14 left-6 flex h-28 w-28 items-center justify-center overflow-hidden rounded-[1.8rem] border-[6px] border-white bg-[#d8f3eb] shadow-lg">
+          {avatar ? <img src={avatar} alt="" className="h-full w-full object-cover" /> : <UserRound className="h-11 w-11 text-[#008464]" />}
+        </div>
+        <div className="absolute right-6 top-5 flex h-10 w-10 items-center justify-center rounded-full bg-[#d8f3eb] text-[#008464]"><ArrowUpRight className="h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></div>
+        <h2 className="editable-display text-2xl font-extrabold tracking-[-0.04em] text-[#06284b]">{post.title}</h2>
+        {role ? <p className="mt-2 text-xs font-extrabold uppercase tracking-[0.15em] text-[#008464]">{role}</p> : null}
+        {location ? <p className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-[#536471]"><MapPin className="h-3.5 w-3.5" />{location}</p> : null}
+        <p className="mt-4 line-clamp-3 min-h-[4.5rem] text-sm font-medium leading-6 text-[#536471]">{getSummary(post) || 'Open this profile to learn more about their experience, services, and current work.'}</p>
+        <div className="mt-5 border-t border-[#d9e2dc] pt-4 text-xs font-extrabold uppercase tracking-[.16em] text-[#008464]">View full profile</div>
+      </div>
     </Link>
   )
 }
